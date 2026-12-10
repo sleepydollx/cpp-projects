@@ -145,5 +145,3 @@ if (pathFound) {
 
     return 0;
 }
-
-    
