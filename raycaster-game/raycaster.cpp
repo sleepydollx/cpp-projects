@@ -122,5 +122,10 @@ void buildTextures()
             textures [0][y * TEX_SIZE + x ] = mortar
             ? rgb(60 + noise / 2, 58 + noise / 2, 55 + noise / 2)
             : rgb(125 + noise, 52 + noise / 2, 40 + noise / 3);
+
+            // 1: rough stone
+            int s = 70 + static_cast<int>(hash2(x / 2, y / 2) % 50);
+            textures[1][y * TEX_SIZE + x] = rgb(s, s, s + 6);
+        }
     }
 }
