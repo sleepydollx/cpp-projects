@@ -126,6 +126,40 @@ void buildTextures()
             // 1: rough stone
             int s = 70 + static_cast<int>(hash2(x / 2, y / 2) % 50);
             textures[1][y * TEX_SIZE + x] = rgb(s, s, s + 6);
-        }
+
+            // wood plamks 
+            bool gap = (x % 16 == 0);
+            int g = static_cast<int>(hash2(x, y / 8) % 20);
+            textures[2][y * TEX_SIZE + x] = gap ? rgb(25, 15, 8) : rgb(95 + g, 62 + g, 32 + g / 2);
+        }  
     }
+}
+
+// ----------- rendering -----------------
+void renderMinimap()
+{
+    const int s = 4, ox = 4, oy = 4;
+
+    for (int my = 0; my < MAP_H; my++)
+        for (int mx = 0; mx < MAP_W; mx++)
+        {
+            uint32_t c = worldMap[my][mx] ? rgb(150, 150, 150) : rgb(20, 20, 20);
+            for (int py = 0; py < s - 1; py++)
+                for (int px = 0; px < s - 1; px++)
+                    putPixel(ox + mx * s + px, oy + my * s + py, c);
+        }
+    int px = ox + static_cast<int>(posX * s);
+    int py = oy + static_cast<int>(posY * s);
+    for (int dy = -1; dy <= 1; dy++)
+        for (int dx = -1; dx <= 1; dx++)
+            putPixel(px + dx, py + dy, rgb(255, 40, 40));
+    
+    putPixel(px + static_cast<int>(dirX * 4), py + static_cast<int>(dirY * 4), rgb(255, 255, 0));        
+}
+
+void render(double t)
+{
+    // flashlight flicker style 
+    double flicker = 0.92 + 0.08 * std::sin(t * 37.0) * std::sin(t * 11.0);
+    if (hash(static_cast<int>(t * 9.0), 7) % 29 == 0) flicker *= 0.35
 }
